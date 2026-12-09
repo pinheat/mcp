@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.pinheat/mcp",
+  "title": "PinHeat",
+  "description": "Geo-grid Google Maps rank tracker: find a business, run a rank scan, read ranks per grid point",
+  "version": "1.0.1",
+  "websiteUrl": "https://pinheat.com/docs/api#mcp",
+  "repository": {
+    "url": "https://github.com/pinheat/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://pinheat.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pinheat.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "PinHeat API key as 'Bearer ph_live_...' (dashboard > API keys). get_pricing and get_scan work without one.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string",
+          "placeholder": "Bearer ph_live_..."
+        }
+      ]
+    }
+  ]
+}

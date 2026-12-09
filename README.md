@@ -1,0 +1,93 @@
+# PinHeat MCP server
+
+Connect Claude, Cursor or any MCP client to [PinHeat](https://pinheat.com), a geo-grid Google Maps rank tracker.
+Ask your assistant to find a business on Google Maps, run a rank scan on a grid around it, and read where it ranks
+at every grid point and which competitors beat it most often.
+
+The server is hosted, so there is nothing to install: `https://pinheat.com/api/mcp` (Streamable HTTP). It is listed
+in the official MCP Registry as `com.pinheat/mcp`.
+
+## Tools
+
+| Tool | What it returns | Needs a key |
+| --- | --- | --- |
+| `get_pricing` | Point packs, their prices, and what each grid size costs (3×3 = 9 points, 7×7 = 49, 15×15 = 225) | No |
+| `get_scan` | One scan: status, average rank, share of top-3 points, the competitors that rank above the business most often, and the rank at every grid point | No |
+| `get_account` | Your email, points balance and sign-up date | Yes |
+| `find_business` | Up to 8 Google Maps matches with Maps id, address, category, coordinates, rating and review count. Free, capped per account per day | Yes |
+| `run_scan` | Starts a scan: one keyword, a grid of 3×3 to 15×15 points, 0.5 to 5 km apart, ranks down to #100. Spends grid × grid points | Yes |
+| `list_scans` | Your 50 newest scans with keyword, business, grid, progress and points in the top 3 | Yes |
+
+`run_scan` is the only tool that spends anything: the scan's points, taken when it starts. Searches that fail are
+refunded point by point. Results arrive in 1 to 5 minutes; the assistant calls `get_scan` with the returned id.
+Most MCP clients ask you to approve each tool call, so a scan never runs without your say.
+
+A scan id works like its share link: anyone who has it can read that scan with `get_scan` or at
+`https://pinheat.com/s/<id>`. Don't paste ids you want to keep private.
+
+## API key
+
+Create a key under **API keys** in the [dashboard](https://pinheat.com/dashboard/api). Keys start with `ph_live_`.
+New accounts get 100 free points, enough for two 7×7 scans. Revoke a key in the same place if it leaks.
+
+## Connect
+
+Claude Code:
+
+```bash
+claude mcp add --transport http pinheat https://pinheat.com/api/mcp \
+  --header "Authorization: Bearer ph_live_YOUR_KEY"
+```
+
+Cursor (`~/.cursor/mcp.json`), Windsurf and other clients that speak Streamable HTTP:
+
+```json
+{
+  "mcpServers": {
+    "pinheat": {
+      "url": "https://pinheat.com/api/mcp",
+      "headers": { "Authorization": "Bearer ph_live_YOUR_KEY" }
+    }
+  }
+}
+```
+
+Claude Desktop (`claude_desktop_config.json`), through `mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "pinheat": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://pinheat.com/api/mcp", "--header", "Authorization:${AUTH}"],
+      "env": { "AUTH": "Bearer ph_live_YOUR_KEY" }
+    }
+  }
+}
+```
+
+Leave the key out to try `get_pricing` and `get_scan` first.
+
+## Example prompts
+
+- "Find Joe's Pizza in Brooklyn and run a 7×7 scan for `pizza`, 1 km apart."
+- "Read scan 9f8ae8f984144de3 and tell me which competitors outrank the business, and where."
+- "List my scans and compare the two newest for the same keyword."
+
+## Pricing
+
+Points are one-time packs and never expire: $9 for 2,000, $19 for 5,000, $49 for 15,000, $99 for 35,000. No
+subscription. One point is one Google Maps search from one grid point. Current prices: `get_pricing` or
+[pinheat.com/pricing](https://pinheat.com/pricing).
+
+## Links
+
+- [PinHeat](https://pinheat.com)
+- [REST API and MCP docs](https://pinheat.com/docs/api)
+- [Free 3×3 check, no account](https://pinheat.com/#check)
+- [Privacy](https://pinheat.com/privacy)
+- Support: support@pinheat.com
+
+## License
+
+MIT
