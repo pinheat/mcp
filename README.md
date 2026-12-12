@@ -1,5 +1,7 @@
 # PinHeat MCP server
 
+[![PinHeat MCP connector](https://glama.ai/mcp/connectors/com.pinheat/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.pinheat/mcp)
+
 Connect Claude, Cursor or any MCP client to [PinHeat](https://pinheat.com), a geo-grid Google Maps rank tracker.
 Ask your assistant to find a business on Google Maps, run a rank scan on a grid around it, and read where it ranks
 at every grid point and which competitors beat it most often. It can also ask ChatGPT and Gemini which businesses
@@ -31,6 +33,12 @@ Most MCP clients ask you to approve each tool call, so a scan never runs without
 
 A scan id works like its share link: anyone who has it can read that scan with `get_scan` or at
 `https://pinheat.com/s/<id>`. Don't paste ids you want to keep private.
+
+## Try it on Glama
+
+PinHeat is listed on Glama as a [hosted MCP connector](https://glama.ai/mcp/connectors/com.pinheat/mcp). From that
+page you can see its health checks and tool descriptions, and call the tools that need no key, such as
+`get_pricing`, from Glama's inspector before you connect your own client.
 
 ## API key
 
