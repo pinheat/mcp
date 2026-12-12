@@ -22,8 +22,10 @@ in the official MCP Registry as `com.pinheat/mcp`.
 | `get_ai_answers` | The newest AI answers for a scan: whether each names the business, in what place, the map rivals among them, and the sources | No |
 | `check_review_pace` | Reads the newest 50 Google reviews of the business and its top map rivals: new reviews a month, last 90 days, owner reply rate. Spends 10 points per business | Yes |
 | `get_review_pace` | The review pace fetched for a scan | No |
+| `find_prospects` | Lead list: up to 100 businesses Google Maps shows for a kind of business in an area, with what each listing lacks (unclaimed, no website, under 20 reviews, under 10 photos, no hours), phone and website. Each one can go straight to `run_scan` for a pitch. Spends 10 points | Yes |
+| `get_prospects` | A saved prospect list, optionally only the businesses with one gap, e.g. `noSite` | Yes |
 
-`run_scan`, `check_ai_answers` and `check_review_pace` are the only tools that spend anything, taken when they start. Searches that fail are
+`run_scan`, `find_prospects`, `check_ai_answers` and `check_review_pace` are the only tools that spend anything, taken when they start. Searches that fail are
 refunded point by point. Results arrive in 1 to 5 minutes; the assistant calls `get_scan` with the returned id.
 Most MCP clients ask you to approve each tool call, so a scan never runs without your say.
 

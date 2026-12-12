@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.pinheat/mcp",
   "title": "PinHeat",
-  "description": "Google Maps geo-grid rank scans, ChatGPT/Gemini answer checks and review pace for local businesses",
-  "version": "1.2.0",
+  "description": "Google Maps geo-grid rank scans, local lead lists with listing gaps, AI answer checks, review pace",
+  "version": "1.3.0",
   "websiteUrl": "https://pinheat.com/docs/api#mcp",
   "repository": {
     "url": "https://github.com/pinheat/mcp",
