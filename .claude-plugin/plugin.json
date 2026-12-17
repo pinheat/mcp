@@ -1,7 +1,7 @@
 {
   "name": "pinheat",
   "displayName": "PinHeat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "See where a local business ranks on Google Maps across town. Run geo-grid rank scans from Claude, read the rank at every grid point and the competitors that win instead, compare review pace with the map leaders, check whether ChatGPT and Gemini name the business, and build prospect lists of businesses with listing gaps. A local rank audit skill walks through a full check.",
   "author": {
     "name": "PinHeat",
@@ -19,7 +19,6 @@
     "google-business-profile",
     "mcp"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://pinheat.com/docs/api#mcp",
   "supportUrl": "https://pinheat.com/help",
   "privacyPolicyUrl": "https://pinheat.com/privacy",
