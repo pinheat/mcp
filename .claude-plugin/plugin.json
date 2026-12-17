@@ -19,7 +19,7 @@
     "google-business-profile",
     "mcp"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://pinheat.com/docs/api#mcp",
   "supportUrl": "https://pinheat.com/help",
   "privacyPolicyUrl": "https://pinheat.com/privacy",
