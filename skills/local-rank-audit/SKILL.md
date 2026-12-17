@@ -54,3 +54,10 @@ Offer these only when they fit the question, and say their cost first (`get_pric
 
 `get_scan` and `get_pricing` work without signing in, so anyone can read a shared scan by its id or
 `pinheat.com/s/` link. Every other tool asks the user to connect a PinHeat account; new accounts get 100 free points.
+
+## Links
+
+- PinHeat: https://pinheat.com
+- MCP server and setup: https://pinheat.com/docs/api#mcp
+- Free 3x3 rank check, no account: https://pinheat.com/free-google-maps-rank-checker
+- Pricing: https://pinheat.com/pricing
