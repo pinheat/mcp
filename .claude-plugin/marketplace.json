@@ -1,0 +1,17 @@
+{
+  "name": "pinheat",
+  "owner": {
+    "name": "PinHeat",
+    "email": "support@pinheat.com"
+  },
+  "metadata": {
+    "description": "PinHeat's Claude Code plugin: Google Maps rank tracking and local SEO checks."
+  },
+  "plugins": [
+    {
+      "name": "pinheat",
+      "source": "./",
+      "description": "Geo-grid Google Maps rank scans, review pace, AI answer checks and local prospect lists from Claude."
+    }
+  ]
+}

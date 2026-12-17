@@ -47,11 +47,21 @@ New accounts get 100 free points, enough for two 7×7 scans. Revoke a key in the
 
 ## Connect
 
-Claude Code:
+Claude (claude.ai and the desktop app): open **Settings → Connectors → Add custom connector**, paste
+`https://pinheat.com/api/mcp`, then **Connect** and sign in to PinHeat. No key to copy: signing in creates one named
+"Claude" on the API page, where you can revoke it.
+
+Claude Code, as a plugin with the server and a local rank audit skill:
+
+```
+/plugin marketplace add pinheat/mcp
+/plugin install pinheat@pinheat
+```
+
+Or the server alone; run `/mcp` once to sign in:
 
 ```bash
-claude mcp add --transport http pinheat https://pinheat.com/api/mcp \
-  --header "Authorization: Bearer ph_live_YOUR_KEY"
+claude mcp add --transport http pinheat https://pinheat.com/api/mcp
 ```
 
 Cursor (`~/.cursor/mcp.json`), Windsurf and other clients that speak Streamable HTTP:
@@ -82,6 +92,15 @@ Claude Desktop (`claude_desktop_config.json`), through `mcp-remote`:
 ```
 
 Leave the key out to try `get_pricing` and `get_scan` first.
+
+## Skill
+
+`skills/local-rank-audit` guides Claude through a rank check: find the business, agree the grid and its cost
+before spending points, then report the top-3 share, the weak directions on the map and who wins instead.
+
+## Hosts contacted
+
+The plugin talks to `https://pinheat.com/api/mcp` only. The skill makes no other requests.
 
 ## Example prompts
 
