@@ -47,51 +47,18 @@ New accounts get 100 free points, enough for two 7×7 scans. Revoke a key in the
 
 ## Connect
 
-Claude (claude.ai and the desktop app): open **Settings → Connectors → Add custom connector**, paste
-`https://pinheat.com/api/mcp`, then **Connect** and sign in to PinHeat. No key to copy: signing in creates one named
-"Claude" on the API page, where you can revoke it.
+Claude (claude.ai and the desktop app): add the **PinHeat** connector from the Claude connector directory, then
+**Connect** and sign in to PinHeat. No key to copy: signing in creates one named "Claude" on the API page of the
+dashboard, where you can revoke it.
 
-Claude Code, as a plugin with the server and a local rank audit skill:
+Claude Code: install this repository as a plugin. It brings the connector and a local rank audit skill.
 
 ```
 /plugin marketplace add pinheat/mcp
 /plugin install pinheat@pinheat
 ```
 
-Or the server alone; run `/mcp` once to sign in:
-
-```bash
-claude mcp add --transport http pinheat https://pinheat.com/api/mcp
-```
-
-Cursor (`~/.cursor/mcp.json`), Windsurf and other clients that speak Streamable HTTP:
-
-```json
-{
-  "mcpServers": {
-    "pinheat": {
-      "url": "https://pinheat.com/api/mcp",
-      "headers": { "Authorization": "Bearer ph_live_YOUR_KEY" }
-    }
-  }
-}
-```
-
-Claude Desktop (`claude_desktop_config.json`), through `mcp-remote`:
-
-```json
-{
-  "mcpServers": {
-    "pinheat": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://pinheat.com/api/mcp", "--header", "Authorization:${AUTH}"],
-      "env": { "AUTH": "Bearer ph_live_YOUR_KEY" }
-    }
-  }
-}
-```
-
-Leave the key out to try `get_pricing` and `get_scan` first.
+Cursor, Windsurf and other MCP clients: setup for each one is on [pinheat.com/docs/api](https://pinheat.com/docs/api#mcp).
 
 ## Skill
 
