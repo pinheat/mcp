@@ -1,8 +1,8 @@
 {
   "name": "pinheat",
   "displayName": "PinHeat",
-  "version": "1.0.2",
-  "description": "See where a local business ranks on Google Maps across town. Run geo-grid rank scans from Claude, read the rank at every grid point and the competitors that win instead, compare review pace with the map leaders, check whether ChatGPT and Gemini name the business, and build prospect lists of businesses with listing gaps. A local rank audit skill walks through a full check.",
+  "version": "1.0.3",
+  "description": "See where a local business ranks on Google Maps across town. Run geo-grid rank scans from Claude, read the rank at every grid point and the competitors that win instead, compare review pace with the map leaders, check whether ChatGPT, Gemini and Google AI Mode name the business, and build prospect lists of businesses with listing gaps. A local rank audit skill walks through a full check.",
   "author": {
     "name": "PinHeat",
     "email": "support@pinheat.com",

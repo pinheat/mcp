@@ -4,8 +4,9 @@
 
 Connect Claude, Cursor or any MCP client to [PinHeat](https://pinheat.com), a geo-grid Google Maps rank tracker.
 Ask your assistant to find a business on Google Maps, run a rank scan on a grid around it, and read where it ranks
-at every grid point and which competitors beat it most often. It can also ask ChatGPT and Gemini which businesses
-they recommend, and compare how fast the business and its map leaders collect Google reviews.
+at every grid point and which competitors beat it most often. It can also ask ChatGPT, Gemini and
+Google AI Mode which businesses they recommend, and compare how fast the business and its map leaders collect Google
+reviews and what their profiles hold.
 
 The server is hosted, so there is nothing to install: `https://pinheat.com/api/mcp` (Streamable HTTP). It is listed
 in the official MCP Registry as `com.pinheat/mcp`.
@@ -20,10 +21,10 @@ in the official MCP Registry as `com.pinheat/mcp`.
 | `find_business` | Up to 8 Google Maps matches with Maps id, address, category, coordinates, rating and review count. Free, capped per account per day | Yes |
 | `run_scan` | Starts a scan: one keyword, a grid of 3×3 to 15×15 points, 0.5 to 5 km apart, ranks down to #100. Optional `center` moves the grid onto a service area (within 300 km of the pin). Spends grid × grid points | Yes |
 | `list_scans` | Your 50 newest scans with keyword, business, grid, progress and points in the top 3 | Yes |
-| `check_ai_answers` | Asks ChatGPT and Gemini a customer's question (default: best <keyword> in <city>) and records which businesses each names and which sites it read. Spends 20 points | Yes |
+| `check_ai_answers` | Asks ChatGPT, Gemini and Google AI Mode a customer's question (default: best <keyword> in <city>) and records which businesses each names and which sites it read. Spends 30 points | Yes |
 | `get_ai_answers` | The newest AI answers for a scan: whether each names the business, in what place, the map rivals among them, and the sources | No |
-| `check_review_pace` | Reads the newest 50 Google reviews of the business and its top map rivals: new reviews a month, last 90 days, owner reply rate. Spends 10 points per business | Yes |
-| `get_review_pace` | The review pace fetched for a scan | No |
+| `check_review_pace` | Reads the newest 50 Google reviews of the business and its top map rivals: new reviews a month, last 90 days, owner reply rate, plus each profile's description, services, attributes, review topics and latest post. Spends 10 points per business | Yes |
+| `get_review_pace` | The review pace and profile details fetched for a scan | No |
 | `find_prospects` | Lead list: up to 100 businesses Google Maps shows for a kind of business in an area, with what each listing lacks (unclaimed, no website, under 20 reviews, under 10 photos, no hours), phone and website. Each one can go straight to `run_scan` for a pitch. Spends 10 points | Yes |
 | `get_prospects` | A saved prospect list, optionally only the businesses with one gap, e.g. `noSite` | Yes |
 

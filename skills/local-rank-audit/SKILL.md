@@ -46,8 +46,8 @@ Don't promise causes. Distance from the searcher, the listing's category, review
 
 Offer these only when they fit the question, and say their cost first (`get_pricing` lists it):
 
-- `check_review_pace`, then `get_review_pace`: reviews a month for the business against the businesses holding the top 3.
-- `check_ai_answers`, then `get_ai_answers`: whether ChatGPT and Gemini name the business for "best <keyword> in <city>".
+- `check_review_pace`, then `get_review_pace`: reviews a month for the business against the businesses holding the top 3, and what each profile holds (description, services, attributes, latest post).
+- `check_ai_answers`, then `get_ai_answers`: whether ChatGPT, Gemini and Google AI Mode name the business for "best <keyword> in <city>".
 - For a rank check over time, run the same keyword, grid and spacing again later. Different settings can't be compared.
 
 ## Without an account
