@@ -1,6 +1,32 @@
-# PinHeat MCP server
+# Local SEO skill for Claude, and the PinHeat MCP server
 
 [![PinHeat MCP connector](https://glama.ai/mcp/connectors/com.pinheat/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.pinheat/mcp)
+
+**A local SEO skill for Claude that looks up where a business ranks on Google Maps in different parts of town, and who
+ranks above it.** It works with real Google Maps searches from a grid of spots, run by [PinHeat](https://pinheat.com),
+a geo-grid rank tracker. This repository holds the skill (`local-rank-audit`) and the address of the hosted MCP server
+behind it, which also works in Cursor and other MCP clients.
+
+```bash
+claude plugin install pinheat@anthropic-plugin-directory
+```
+
+**1. Try it without an account.** A finished scan can be read by anyone who has its id:
+
+```text
+Read PinHeat scan 74fb9767a52f9639. Where does this business rank well, where is it weak, and who wins there instead?
+```
+
+**2. Sign in once for your own business.** Type `/mcp` in Claude Code, choose pinheat and sign in, or create a free
+account there. It starts with 100 points, no card needed. Claude Code shows the plugin as "Connected" before that,
+because prices and shared scans need no account.
+
+**3. Ask.** "Where does [business, street, city] rank on Google Maps for '[what customers type]'?" Claude finds the
+listing, tells you what the scan costs and waits for your yes. A 3×3 grid costs 9 points, 5×5 costs 25, 7×7 costs 49.
+
+Step by step, with a real audit and the skill's full text: [Local SEO skill for Claude](https://pinheat.com/local-seo-skill-for-claude)
+
+## The MCP server
 
 Connect Claude, Cursor or any MCP client to [PinHeat](https://pinheat.com), a geo-grid Google Maps rank tracker.
 Ask your assistant to find a business on Google Maps, run a rank scan on a grid around it, and read where it ranks
